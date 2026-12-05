@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 – 2026-12-05
+
+- Neues App-Icon im iOS-26-Design (Liquid Glass): Ringstraße und „P“ als Glasflächen mit Lichtkanten, rotes Auto als farbiges Glas
+- Icon zusätzlich in 1024 × 1024 Pixel (icon-1024.png)
+
 ## 1.1.1 – 2026-12-05
 
 - App-Icon für den iPhone-Home-Bildschirm (Ringstraße mit Autos)

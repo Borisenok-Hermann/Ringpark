@@ -1,30 +1,67 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
   <defs>
-    <radialGradient id="gr" cx="50%" cy="40%" r="75%"><stop offset="0" stop-color="#9be36c"/><stop offset="1" stop-color="#4f9f35"/></radialGradient>
-    <linearGradient id="lot" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a6274"/><stop offset="1" stop-color="#414857"/></linearGradient>
-    <linearGradient id="red" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a94"/><stop offset=".45" stop-color="#ff4f5e"/><stop offset="1" stop-color="#c22c3a"/></linearGradient>
-    <linearGradient id="blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ad8ff"/><stop offset=".45" stop-color="#2fb7ff"/><stop offset="1" stop-color="#1a7fb8"/></linearGradient>
-    <linearGradient id="yel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffd477"/><stop offset=".45" stop-color="#ffb423"/><stop offset="1" stop-color="#c7850a"/></linearGradient>
-    <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8fb8"/><stop offset="1" stop-color="#1c2b45"/></linearGradient>
-    <g id="car">
-      <rect x="-70" y="-34" width="140" height="68" rx="26" fill="rgba(0,0,0,.3)" transform="translate(5 9)"/>
-      <rect x="-70" y="-34" width="140" height="68" rx="26"/>
-      <path d="M28 -27 L28 27 L4 23 L4 -23Z" fill="url(#gl)"/>
-      <path d="M-38 -23 L-38 23 L-52 26 L-52 -26Z" fill="url(#gl)"/>
-      <ellipse cx="64" cy="-20" rx="5" ry="8" fill="#fff7c9"/><ellipse cx="64" cy="20" rx="5" ry="8" fill="#fff7c9"/>
-      <path d="M-28 -16 L-6 0 L-28 16" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-    </g>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6fe39a"/><stop offset=".55" stop-color="#25b866"/><stop offset="1" stop-color="#0d8a54"/>
+    </linearGradient>
+    <radialGradient id="bgLight" cx="30%" cy="12%" r="70%">
+      <stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <!-- Glas: weißlich, oben heller -->
+    <linearGradient id="glass" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".72"/><stop offset=".5" stop-color="#fff" stop-opacity=".38"/><stop offset="1" stop-color="#e9fff1" stop-opacity=".26"/>
+    </linearGradient>
+    <linearGradient id="glassP" x1="0" y1="0" x2=".3" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".97"/><stop offset=".6" stop-color="#fff" stop-opacity=".82"/><stop offset="1" stop-color="#eafff2" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".45" stop-color="#fff" stop-opacity=".15"/><stop offset=".8" stop-color="#fff" stop-opacity=".05"/><stop offset="1" stop-color="#fff" stop-opacity=".7"/>
+    </linearGradient>
+    <linearGradient id="carG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff9b7a"/><stop offset=".5" stop-color="#ff4f5e"/><stop offset="1" stop-color="#e0264a"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#ffd6dc" stop-opacity=".55"/>
+    </linearGradient>
+    <filter id="sh" x="-30%" y="-30%" width="160%" height="170%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="22"/><feOffset dy="26"/>
+      <feComponentTransfer><feFuncA type="linear" slope=".28"/></feComponentTransfer>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="14"/></filter>
+    <!-- Ring als Fläche mit Loch -->
+    <path id="ring" fill-rule="evenodd" d="M332 172h360a160 160 0 0 1 160 160v360a160 160 0 0 1-160 160H332a160 160 0 0 1-160-160V332a160 160 0 0 1 160-160z M352 292h320a60 60 0 0 1 60 60v320a60 60 0 0 1-60 60H352a60 60 0 0 1-60-60V352a60 60 0 0 1 60-60z"/>
+    <clipPath id="ringClip"><use href="#ring"/></clipPath>
+    <path id="pg" d="M430 372h120c74 0 124 46 124 112s-50 112-124 112h-50v80h-70z M500 434v100h44c34 0 56-19 56-50s-22-50-56-50z" fill-rule="evenodd"/>
+    <clipPath id="pClip"><use href="#pg"/></clipPath>
   </defs>
-  <rect width="512" height="512" fill="url(#gr)"/>
-  <circle cx="58" cy="60" r="34" fill="#2f8a3a"/><circle cx="52" cy="54" r="26" fill="#79cf5b"/>
-  <circle cx="462" cy="462" r="38" fill="#2f8a3a"/><circle cx="456" cy="456" r="29" fill="#79cf5b"/>
-  <rect x="86" y="86" width="340" height="340" rx="100" fill="none" stroke="#eef1f5" stroke-width="96"/>
-  <rect x="86" y="86" width="340" height="340" rx="100" fill="none" stroke="#e5484d" stroke-width="96" stroke-dasharray="26 26"/>
-  <rect x="86" y="86" width="340" height="340" rx="100" fill="none" stroke="#3a414e" stroke-width="80"/>
-  <rect x="86" y="86" width="340" height="340" rx="100" fill="none" stroke="#ffd65a" stroke-width="5" stroke-dasharray="20 20"/>
-  <rect x="134" y="134" width="244" height="244" rx="54" fill="#d6dbe3"/>
-  <rect x="150" y="150" width="212" height="212" rx="40" fill="url(#lot)" stroke="#f6f7f9" stroke-width="5"/>
-  <use href="#car" fill="url(#red)" transform="translate(256 210) scale(.95)"/>
-  <use href="#car" fill="url(#blue)" transform="translate(256 302) rotate(180) scale(.95)"/>
-  <use href="#car" fill="url(#yel)" transform="translate(370 86) scale(.62)"/>
+
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <rect width="1024" height="1024" fill="url(#bgLight)"/>
+
+  <!-- Ebene 1: Ringstraße aus Glas -->
+  <g filter="url(#sh)">
+    <use href="#ring" fill="url(#glass)"/>
+  </g>
+  <g clip-path="url(#ringClip)">
+    <ellipse cx="380" cy="200" rx="260" ry="70" fill="#fff" opacity=".35" filter="url(#soft)"/>
+    <path d="M512 232h150a100 100 0 0 1 100 100v330a100 100 0 0 1-100 100H362a100 100 0 0 1-100-100V332a100 100 0 0 1 100-100z" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="7" stroke-dasharray="34 30" stroke-linecap="round"/>
+  </g>
+  <use href="#ring" fill="none" stroke="url(#rim)" stroke-width="5"/>
+
+  <!-- Ebene 2: P aus Glas -->
+  <g filter="url(#sh)"><use href="#pg" fill="url(#glassP)"/></g>
+  <g clip-path="url(#pClip)"><ellipse cx="500" cy="380" rx="140" ry="40" fill="#fff" opacity=".5" filter="url(#soft)"/></g>
+  <use href="#pg" fill="none" stroke="url(#rim)" stroke-width="4"/>
+
+  <!-- Ebene 3: Auto, farbiges Glas, auf der Ringstraße -->
+  <g transform="translate(600 232)">
+    <g filter="url(#sh)">
+      <rect x="-150" y="-64" width="300" height="128" rx="58" fill="url(#carG)"/>
+    </g>
+    <path d="M70 -50 Q84 0 70 50 L30 42 Q22 0 30 -42Z" fill="url(#win)" opacity=".9"/>
+    <path d="M-70 -30 L-30 0 L-70 30" fill="none" stroke="#fff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    <ellipse cx="-30" cy="-50" rx="110" ry="12" fill="#fff" opacity=".45" filter="url(#soft)"/>
+    <rect x="-150" y="-64" width="300" height="128" rx="58" fill="none" stroke="url(#rim)" stroke-width="5"/>
+    <ellipse cx="138" cy="-36" rx="9" ry="14" fill="#fffbe0"/><ellipse cx="138" cy="36" rx="9" ry="14" fill="#fffbe0"/>
+  </g>
 </svg>
