@@ -104,7 +104,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       </div>
       <button class="big" id="playBtn">Spielen</button>
       <button class="link" id="restartAll">Von Level 1 beginnen</button>
-      <div class="ver">Version 1.2.0</div>
+      <div class="ver">Version 1.3.0</div>
     </div>
   </div>
   <div class="ov hide" id="ovWin">
@@ -177,73 +177,84 @@ function genLevel(n){
   return best;
 }
 
-/* ---------- Ton: synthetische Autogeräusche (Web Audio) ---------- */
-let AC=null,MASTER=null,NOISE=null,ENG=null;
+/* ---------- Ton: Autogeräusche, einmal vorberechnet (Web Audio) ---------- */
+let AC=null,MASTER=null,BUF={},lastGo=0;
 function au(){
   if(!AC){
     try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return}
-    MASTER=AC.createDynamicsCompressor();MASTER.threshold.value=-14;MASTER.ratio.value=4;MASTER.connect(AC.destination);
-    NOISE=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NOISE.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+    MASTER=AC.createGain();MASTER.gain.value=.9;
+    const comp=AC.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=3;
+    MASTER.connect(comp);comp.connect(AC.destination);
+    try{buildSounds()}catch(e){}
   }
   if(AC.state==='suspended')AC.resume().catch(()=>{});
 }
-function env(gn,t,a,v,d){gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+a);gn.gain.exponentialRampToValueAtTime(.0001,t+d)}
+// Motor als Folge von Zündungen: jeder Takt ein kurzer, gedämpfter Druckstoß
+function renderEngine(dur,rpm,vol,miss){
+  const sr=AC.sampleRate,n=Math.floor(dur*sr),b=AC.createBuffer(1,n,sr),d=b.getChannelData(0);
+  let ph=0,amp=1,l1=0,l2=0,l3=0,hp=0,fire=true,peak=0;
+  for(let i=0;i<n;i++){
+    const t=i/sr,r=rpm(t),f=r/60*2;
+    ph+=f/sr;
+    if(ph>=1){ph-=1;amp=.8+Math.random()*.4;fire=!(miss&&Math.random()<miss(t))}
+    const nz=Math.random()*2-1;
+    let x=fire?amp*Math.exp(-7*ph)*(Math.sin(2*PI*ph*1.5)*.75+nz*.35):nz*.02;
+    x+=Math.sin(2*PI*ph*.5)*.12;
+    const fc=260+r*.28,a=1-Math.exp(-2*PI*fc/sr);
+    l1+=a*(x-l1);l2+=a*(l1-l2);l3+=a*(l2-l3);
+    hp+=.004*(l3-hp);
+    const y=Math.tanh((l3-hp)*2.2)*vol(t);
+    d[i]=y;peak=Math.max(peak,Math.abs(y));
+  }
+  const k=.9/(peak||1);for(let i=0;i<n;i++)d[i]*=k;
+  return b;
+}
+function renderNoise(){const sr=AC.sampleRate,b=AC.createBuffer(1,sr*2,sr),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return b}
+function buildSounds(){
+  const sm=(a,b,t)=>a+(b-a)*(t*t*(3-2*t)),cl=v=>Math.max(0,Math.min(1,v));
+  // Losfahren: kurzes Gasgeben, dann fährt das Auto davon und wird leiser
+  BUF.go=renderEngine(2.4,t=>t<.32?sm(950,3300,cl(t/.32)):t<.7?sm(3300,2500,cl((t-.32)/.38)):2500+Math.sin(t*3)*60,
+    t=>Math.min(1,t/.04)*(t<.5?1:Math.exp(-(t-.5)*1.5)),null);
+  // Absterben: Drehzahl fällt, Aussetzer
+  BUF.stall=renderEngine(1.3,t=>sm(1300,260,cl(t/1.2)),t=>Math.min(1,t/.03)*(1-cl((t-1)/.3)),t=>cl(t*.7));
+  BUF.noise=renderNoise();
+}
+function play(buf,v,rate,del){
+  if(!soundOn||!AC||!buf)return;
+  const s=AC.createBufferSource(),g=AC.createGain();s.buffer=buf;s.playbackRate.value=rate||1;g.gain.value=v;
+  s.connect(g);g.connect(MASTER);s.start(AC.currentTime+(del||0));
+}
 function tone(f,d,type,v,f2,del){
   if(!soundOn||!AC)return;
   const t=AC.currentTime+(del||0),o=AC.createOscillator(),gn=AC.createGain();
   o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
-  env(gn,t,.015,v||.15,d);o.connect(gn);gn.connect(MASTER);o.start(t);o.stop(t+d+.05);
+  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v||.15,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(gn);gn.connect(MASTER);o.start(t);o.stop(t+d+.05);
 }
 function noise(d,v,type,f,q,del,f2){
-  if(!soundOn||!AC)return;
+  if(!soundOn||!AC||!BUF.noise)return;
   const t=AC.currentTime+(del||0),src=AC.createBufferSource(),fl=AC.createBiquadFilter(),gn=AC.createGain();
-  src.buffer=NOISE;src.playbackRate.value=.8+Math.random()*.4;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;
-  env(gn,t,.008,v,d);src.connect(fl);fl.connect(gn);gn.connect(MASTER);src.start(t,Math.random());src.stop(t+d+.05);
+  src.buffer=BUF.noise;fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+d);fl.Q.value=q||1;
+  gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.01);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
+  src.connect(fl);fl.connect(gn);gn.connect(MASTER);src.start(t,Math.random());src.stop(t+d+.05);
 }
-const CURVE=(()=>{const c=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;c[i]=Math.tanh(x*3)}return c})();
-// Motor: zwei verstimmte Sägezähne, Zylinder-Pulsieren, Verzerrung, Tiefpass
-function engine(t,d,f0,f1,f2,v){
-  const o1=AC.createOscillator(),o2=AC.createOscillator(),ws=AC.createWaveShaper(),fl=AC.createBiquadFilter(),gn=AC.createGain(),am=AC.createGain(),lfo=AC.createOscillator(),lg=AC.createGain();
-  o1.type='sawtooth';o2.type='sawtooth';ws.curve=CURVE;fl.type='lowpass';fl.Q.value=4;
-  for(const [o,k] of [[o1,1],[o2,1.012]]){o.frequency.setValueAtTime(f0*k,t);o.frequency.exponentialRampToValueAtTime(f1*k,t+d*.35);o.frequency.exponentialRampToValueAtTime(f2*k,t+d)}
-  fl.frequency.setValueAtTime(300,t);fl.frequency.exponentialRampToValueAtTime(1400,t+d*.35);fl.frequency.exponentialRampToValueAtTime(500,t+d);
-  lfo.type='square';lfo.frequency.setValueAtTime(f0/2,t);lfo.frequency.exponentialRampToValueAtTime(f1/2,t+d*.35);lfo.frequency.exponentialRampToValueAtTime(f2/2,t+d);
-  lg.gain.value=.35;am.gain.value=.65;lfo.connect(lg);lg.connect(am.gain);
-  env(gn,t,.06,v,d);o1.connect(ws);o2.connect(ws);ws.connect(fl);fl.connect(am);am.connect(gn);gn.connect(MASTER);
-  [o1,o2,lfo].forEach(o=>{o.start(t);o.stop(t+d+.05)});
-}
-// Leerlauf-Brummen, solange Autos fahren
-function engineLoop(n,speed){
-  if(!AC)return;
-  if(!ENG){
-    const o1=AC.createOscillator(),o2=AC.createOscillator(),fl=AC.createBiquadFilter(),gn=AC.createGain();
-    o1.type='sawtooth';o2.type='sawtooth';o1.frequency.value=46;o2.frequency.value=47.3;fl.type='lowpass';fl.frequency.value=260;fl.Q.value=2;gn.gain.value=0;
-    o1.connect(fl);o2.connect(fl);fl.connect(gn);gn.connect(MASTER);o1.start();o2.start();ENG={o1,o2,fl,gn};
-  }
-  const t=AC.currentTime,v=soundOn?Math.min(.075,n*.025):0,f=42+speed*48;
-  ENG.gn.gain.setTargetAtTime(v,t,.12);ENG.o1.frequency.setTargetAtTime(f,t,.2);ENG.o2.frequency.setTargetAtTime(f*1.028,t,.2);ENG.fl.frequency.setTargetAtTime(180+speed*500,t,.2);
-}
+// Hupe: zwei Töne mit Obertönen, durch einen Trichter-Filter geformt
 function horn(t,d,v){
-  for(const f of[415,523]){
-    const o=AC.createOscillator(),fl=AC.createBiquadFilter(),gn=AC.createGain();
-    o.type='square';o.frequency.value=f*(1+(Math.random()-.5)*.01);fl.type='bandpass';fl.frequency.value=1100;fl.Q.value=1.2;
-    gn.gain.setValueAtTime(.0001,t);gn.gain.exponentialRampToValueAtTime(v,t+.02);gn.gain.setValueAtTime(v,t+d-.03);gn.gain.exponentialRampToValueAtTime(.0001,t+d);
-    o.connect(fl);fl.connect(gn);gn.connect(MASTER);o.start(t);o.stop(t+d+.02);
-  }
+  const fl=AC.createBiquadFilter(),lp=AC.createBiquadFilter(),g=AC.createGain();
+  fl.type='peaking';fl.frequency.value=1800;fl.Q.value=1.5;fl.gain.value=8;lp.type='lowpass';lp.frequency.value=3200;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.015);g.gain.setValueAtTime(v,t+d-.04);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  fl.connect(lp);lp.connect(g);g.connect(MASTER);
+  for(const f of[440,554]){const o=AC.createOscillator();o.type='sawtooth';o.frequency.value=f;o.connect(fl);o.start(t);o.stop(t+d+.02)}
 }
 const sfx={
-  go:()=>{if(!soundOn||!AC)return;const t=AC.currentTime;
-    noise(.05,.12,'lowpass',900,1);noise(.05,.1,'lowpass',900,1,.07);
-    engine(t+.08,.95,55,150,95,.13);noise(.35,.05,'bandpass',300,.8,.12,900)},
-  honk:()=>{if(!soundOn||!AC)return;const t=AC.currentTime;horn(t,.13,.11);horn(t+.18,.22,.11)},
-  bump:()=>{if(!soundOn||!AC)return;
-    tone(95,.25,'sine',.35,38);noise(.22,.3,'lowpass',1800,.7);
-    [830,1260,1910,2700].forEach((f,i)=>tone(f,.35-i*.05,'triangle',.035));
-    for(let i=0;i<4;i++)noise(.05,.06,'highpass',4000,1,.08+i*.05)},
-  out:()=>{noise(.5,.06,'bandpass',500,1.5,0,1800);tone(1175,.09,'square',.03,0,.05);tone(1175,.09,'square',.03,0,.2)},
-  win:()=>{if(!soundOn||!AC)return;const t=AC.currentTime;horn(t,.12,.09);horn(t+.17,.12,.09);horn(t+.34,.45,.09);
-    [523,659,784,1046].forEach((f,i)=>tone(f,.3,'triangle',.08,0,.9+i*.1))},
-  fail:()=>{if(!soundOn||!AC)return;const t=AC.currentTime;engine(t,.9,110,70,30,.12);horn(t+.6,.5,.07)}
+  go:()=>{const now=performance.now();const v=now-lastGo<350?.35:.55;lastGo=now;play(BUF.go,v,.92+Math.random()*.16)},
+  screech:()=>{noise(.14,.05,'bandpass',1900,14,0,1500)},
+  bump:()=>{tone(110,.2,'sine',.45,45);noise(.09,.22,'bandpass',700,1.5);noise(.05,.08,'highpass',2500,1,.02)},
+  honk:()=>{if(soundOn&&AC)horn(AC.currentTime+.05,.2,.07)},
+  out:()=>{noise(.45,.05,'bandpass',600,1.2,0,1600);tone(1568,.5,'sine',.045,0,.05);tone(2093,.6,'sine',.03,0,.12)},
+  win:()=>{[784,988,1175,1568].forEach((f,i)=>{tone(f,.55,'sine',.09,0,i*.11);tone(f*2,.3,'sine',.02,0,i*.11)});
+    if(soundOn&&AC){horn(AC.currentTime+.6,.1,.05);horn(AC.currentTime+.75,.16,.05)}},
+  fail:()=>{play(BUF.stall,.6);tone(330,.35,'sine',.06,0,.9);tone(262,.5,'sine',.06,0,1.15)}
 };
 
 /* ---------- Layout & Ringstraße ---------- */
@@ -426,7 +437,7 @@ function tap(e){
   if(!car||car.state!=='park')return;
   tut=false;$('tip').classList.add('hide');hintId=-1;
   const bl=blocker(car);
-  if(bl){car.state='bump';car.bt=0;car.bd=bl.k*cell+cell*.16;car.blk=bl.o;car.hit=false;noise(.16,.07,'bandpass',2600,9,0,2200);tone(2400,.15,'sine',.025,1900)}
+  if(bl){car.state='bump';car.bt=0;car.bd=bl.k*cell+cell*.16;car.blk=bl.o;car.hit=false;sfx.screech()}
   else{
     car.state='drive';car.t0=clock;car.P=buildPath(car);car.s=0;car.v=cell*3;car.pt=0;
     const p=center(car);car.px=p.x;car.py=p.y;rebuildGrid();updHud();sfx.go();
@@ -482,7 +493,6 @@ function update(dt){
       if(c.s>=c.P.len)c.state='gone';
     }
   }
-  {const dr=cars.filter(c=>c.state==='drive');engineLoop(dr.length,dr.length?dr.reduce((a,c)=>a+c.v,0)/dr.length/vmax:0)}
   if(state==='play'&&cars.every(c=>c.state==='gone'||(c.state==='drive'&&c.passed)))win();
   for(const p of parts){
     p.l+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
@@ -576,7 +586,7 @@ $('resetBtn').onclick=()=>{au();if(state==='play'||state==='fail'){hideAll();sta
 $('lvBtn').onclick=()=>{if(state==='play'){state='menu';$('tip').classList.add('hide');$('playBtn').textContent='Weiterspielen';$('ovStart').classList.remove('hide')}};
 $('hintBtn').onclick=()=>{au();if(state!=='play')return;const c=cars.find(c=>c.state==='park'&&!blocker(c));if(c){hintId=c.id;hintT=2.2;tone(880,.1,'sine',.07,1175)}};
 function sndUi(){$('sndWave').style.opacity=soundOn?1:.15}
-$('sndBtn').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('ringpark-snd',soundOn?'1':'0')}catch(e){}sndUi();au();if(soundOn&&AC)horn(AC.currentTime,.12,.08)};
+$('sndBtn').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('ringpark-snd',soundOn?'1':'0')}catch(e){}sndUi();au();if(soundOn)tone(880,.25,'sine',.08)};
 sndUi();
 
 $('playBtn').textContent=save.lvl>1?`Weiter mit Level ${save.lvl}`:'Spielen';

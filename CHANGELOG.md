@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.0 – 2026-12-05
+
+- Autogeräusche komplett neu:
+  - Motor wird jetzt Zündung für Zündung berechnet und klingt wie ein echter Vierzylinder statt wie ein Summer
+  - Beim Losfahren kurzes Gasgeben, danach fährt das Auto hörbar davon
+  - Dauerbrummen entfernt
+  - Weicherer Rempler (dumpfer Stoß), kurzes Reifenquietschen, eine einzelne kurze Hupe
+  - Ausfahrt: leises Vorbeirauschen mit hellem Gong statt Piepen
+  - Sieg: Glockenspiel mit kurzem Doppelhupen, Verlieren: absterbender Motor
+
 ## 1.2.0 – 2026-12-05
 
 - Neues App-Icon im iOS-26-Design (Liquid Glass): Ringstraße und „P“ als Glasflächen mit Lichtkanten, rotes Auto als farbiges Glas
