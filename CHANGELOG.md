@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-05
+
+- App-Icon für den iPhone-Home-Bildschirm (Ringstraße mit Autos)
+- Favicon und Web-App-Manifest, Name „Ringpark“ unter dem Icon
+
 ## 1.1.0 – 2026-12-05
 
 - Neue Autogeräusche statt einfacher Piepstöne:
