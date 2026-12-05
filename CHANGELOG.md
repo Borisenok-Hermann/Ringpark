@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.1.0 – 2026-12-05
+
+- Neue Autogeräusche statt einfacher Piepstöne:
+  - Anlasser und aufheulender Motor beim Losfahren
+  - Motorbrummen, solange Autos auf dem Ring fahren (lauter mit mehr Autos)
+  - Quietschende Reifen, Aufprall mit Blechscheppern und Hupe bei einem Rempler
+  - Vorbeirauschen und Schranken-Piepen an der Ausfahrt
+  - Hup-Fanfare beim Sieg, absterbender Motor beim Verlieren
+- Versionsnummer im Startbildschirm
+
 ## 1.0.0 – 2026-12-05
 
 - Erste Version: Parkplatz mit Ringstraße, Ausfahrt mit Schranke
