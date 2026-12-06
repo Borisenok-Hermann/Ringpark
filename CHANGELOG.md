@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0 – 2026-12-06
+
+- Garage: Münzen ausgeben für
+  - Lackierungen für alle Autos: Metallic, Pastell, Neon, Chrom, Gold
+  - Spezialfahrzeuge, die im Level zwischen den Autos auftauchen: Taxi, Polizei (mit Blaulicht und Sirene), Sportwagen, Eiswagen (mit Melodie), Feuerwehr (ersetzt Busse, mit Horn); einzeln an- und ausschaltbar
+  - Spuren hinter fahrenden Autos: Funken, Herzen, Regenbogen, Flammen
+  - Vorschaubilder für alles
+- Abschlepp-Kran (25 Münzen): holt ein beliebiges Auto vom Parkplatz, auch wenn es blockiert ist
+- Garage erreichbar über den Münzzähler, im Menü und nach jedem Level
+
 ## 2.1.0 – 2026-12-06
 
 - Knopf „Nach Updates suchen“ im Menü: prüft, ob auf GitHub eine neuere Version liegt, und lädt das Spiel frisch
