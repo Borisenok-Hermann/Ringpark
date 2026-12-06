@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 – 2026-12-06
+
+- Knopf „Nach Updates suchen“ im Menü: prüft, ob auf GitHub eine neuere Version liegt, und lädt das Spiel frisch
+- Automatische Prüfung beim Start: Gibt es ein Update, erscheint oben der Hinweis „Version … verfügbar · Aktualisieren“
+
 ## 2.0.0 – 2026-12-06
 
 - Spielszene füllt jetzt den ganzen Bildschirm, von der Statusleiste bis unter den Home-Balken

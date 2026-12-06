@@ -56,6 +56,14 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @keyframes cb{40%{transform:scale(1.25)}}
 #tip{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:3;background:rgba(29,40,54,.86);color:#fff;padding:10px 18px;border-radius:20px;font-size:15px;font-weight:500;white-space:nowrap;pointer-events:none;transition:opacity .3s}
 #tip.hide{opacity:0}
+#upd{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;padding:6px 6px 6px 16px;border-radius:24px;font-size:15px;font-weight:600;white-space:nowrap;transition:opacity .3s,transform .3s}
+#upd.hide{opacity:0;pointer-events:none;transform:translate(-50%,-10px)}
+#upd button{height:36px;padding:0 14px;border-radius:18px;background:linear-gradient(180deg,#ff8a4d,#ff6a2b);color:#fff;font-weight:700;font-size:15px}
+.updRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.upd2{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:22px;background:#eef3f7;font-size:15px;font-weight:600;color:var(--ink)}
+.upd2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.upd2.spin svg{animation:sp 1s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
 </style>
 <canvas id="c"></canvas>
 <header id="hud">
@@ -73,6 +81,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
   <div id="prog"><div id="progTxt"><b id="leftN">0</b> Autos übrig</div><div id="track"><div id="fill"></div></div></div>
   <div id="coins"><svg id="coinIco" viewBox="0 0 32 32"><circle cx="16" cy="17" r="13" fill="#d98a00"/><circle cx="16" cy="15" r="13" fill="#ffc531"/><circle cx="16" cy="15" r="9.5" fill="none" stroke="#e9a100" stroke-width="2"/><path d="M12 9.5a7 7 0 0 1 8-1" stroke="#fff6c8" stroke-width="2.4" fill="none" stroke-linecap="round"/><text x="16" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#b86f00" font-family="Fredoka,sans-serif">P</text></svg><span id="coinN">0</span></div>
 </div>
+<div id="upd" class="glass hide"><span id="updTxt">Neue Version verfügbar</span><button id="updGo">Aktualisieren</button></div>
 <div id="tip" class="hide">Tippe ein Auto an, dessen Weg frei ist</div>
 
 <style>
@@ -112,7 +121,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     </div>
     <button class="big" id="playBtn">Spielen</button>
     <button class="link" id="restartAll">Von Level 1 beginnen</button>
-    <div class="ver">Version 2.0.0</div>
+    <div class="updRow"><button class="upd2" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button></div>
+    <div class="ver" id="ver">Version 2.1.0</div>
   </div>
 </div>
 <div class="ov hide" id="ovWin">
@@ -142,6 +152,7 @@ const PAL=['#ff4f5e','#ffb423','#2fb7ff','#7b61ff','#22c57a','#ff6fb7','#00bfae'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
+const VERSION='2.1.0';
 const FONT='Fredoka,ui-rounded,system-ui,sans-serif';
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -802,6 +813,35 @@ $('hintBtn').onclick=()=>{au();if(state!=='play')return;const c=cars.find(c=>c.s
 function sndUi(){$('sndWave').style.opacity=soundOn?1:.15}
 $('sndBtn').onclick=()=>{soundOn=!soundOn;try{localStorage.setItem('ringpark-snd',soundOn?'1':'0')}catch(e){}sndUi();au();if(soundOn)tone(880,.25,'sine',.08)};
 sndUi();
+
+
+/* ---------- Aktualisieren ---------- */
+const newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
+async function checkUpdate(){
+  const u=new URL('index.html',location.href);u.searchParams.set('t',Date.now());
+  const r=await fetch(u.href,{cache:'no-store'});if(!r.ok)throw new Error('http');
+  const m=(await r.text()).match(/const VERSION='([\d.]+)'/);if(!m)throw new Error('ver');
+  return m[1];
+}
+function reloadFresh(){
+  if(!/claude/.test(location.hostname))location.replace(location.pathname+'?v='+Date.now()+location.hash);
+  else location.reload();
+}
+function showUpd(v){$('updTxt').textContent=`Version ${v} verfügbar`;$('upd').classList.remove('hide')}
+$('updGo').onclick=reloadFresh;
+$('ver').textContent='Version '+VERSION;
+$('updBtn').onclick=async()=>{
+  const b=$('updBtn'),l=$('updLbl');
+  if(b.dataset.ready){reloadFresh();return}
+  b.classList.add('spin');l.textContent='Suche …';
+  try{
+    const v=await checkUpdate();
+    if(newer(v,VERSION)){l.textContent=`Auf ${v} aktualisieren`;b.dataset.ready='1';showUpd(v)}
+    else l.textContent='Du hast die neueste Version';
+  }catch(e){l.textContent='Neu laden';b.dataset.ready='1'}
+  b.classList.remove('spin');
+};
+setTimeout(()=>{checkUpdate().then(v=>{if(newer(v,VERSION))showUpd(v)}).catch(()=>{})},2500);
 
 $('playBtn').textContent=save.lvl>1?`Weiter mit Level ${save.lvl}`:'Spielen';
 $('restartAll').style.display=save.lvl>1?'':'none';
