@@ -1,5 +1,20 @@
 # Changelog
 
+## 2.0.0 – 2026-12-06
+
+- Spielszene füllt jetzt den ganzen Bildschirm, von der Statusleiste bis unter den Home-Balken
+- Bedienleiste oben und Fortschrittsleiste unten aus Glas (iOS-26-Stil), Spielfeld dazwischen zentriert
+- Fortschrittsbalken „Autos übrig“ und Münzzähler unten
+- Level-Intro: Banner fliegt herein, Autos fallen nacheinander auf den Parkplatz
+- Kombos beim schnellen Tippen (COMBO ×2, TRIPLE!, SUPER ×4, BÄM!) mit steigenden Tönen und Zoom-Effekt
+- Münzen: jedes Auto an der Ausfahrt bringt eine Münze, die zum Zähler fliegt; Bonus-Münzen pro übrigem Herz
+- Rempler mit Comic-Knall (RUMMS!, KRACH!, BONK!), rotem Bildschirmblitz, stärkerem Wackeln und zerspringendem Herz
+- Feuerwerk, Konfetti und großes Sieg-Banner beim Gewinnen
+- Autos mit Glanzstreifen, Scheinwerferkegeln, Bremslichtern, Tempo-Linien, Quetsch-Animation beim Antippen
+- Reifenspuren beim Losfahren, Wolkenschatten ziehen über die Szene
+- Schranke an der Ausfahrt öffnet sich mit Ampel (rot/grün)
+- Mehr Bäume (auch mit Blüten), Blumen, Laternen, Randlinien auf der Straße, Sonnenlicht und Vignette
+
 ## 1.3.0 – 2026-12-05
 
 - Autogeräusche komplett neu:
