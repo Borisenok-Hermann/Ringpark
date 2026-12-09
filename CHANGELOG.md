@@ -1,5 +1,18 @@
 # Changelog
 
+## 3.0.0 – 2026-12-09
+
+- Welten (in der Garage): Strand mit Meer und Wellen, Palmen und Sonnenschirmen; Winter mit Schneefall, Tannen, Schneemännern und Reifenspuren im Schnee; Wüste mit Kakteen, Felsen und rollenden Steppenläufern; Stadt bei Nacht mit Hausdächern, Laternen, blinkenden Lichtern und Scheinwerfern
+- Hupen (in der Garage): Fahrradklingel, Lkw-Horn, Quietsche-Ente, Melodiehupe – zum Anhören antippen
+- Helfer-Menü statt Kran-Knopf: Abschlepp-Kran, Extra-Herz (bis zu 4 Herzen), Rückgängig (letzten Rempler ungeschehen machen), Level überspringen
+- Nach drei Remplern: „Weiterspielen“ mit Rückgängig statt nur Neustart
+- Tagesbonus mit 7-Tage-Serie, an Tag 7 eine Glückskiste
+- Glücksrad: einmal am Tag gratis, sonst 40 Münzen; Gewinne: Münzen, Gratis-Helfer oder eine Glückskiste
+- Glückskiste mit Öffnungs-Animation: enthält eines von 6 seltenen Autos (Oldtimer, Monstertruck, Ufo, Panzer, Cabrio, Tuk-Tuk); doppelte bringen 60 Münzen
+- Sammelalbum für die seltenen Autos; gesammelte Autos fahren in den Levels mit
+- 12 Erfolge mit Münz-Belohnung und Hinweis oben
+- Menü mit Garage, Glücksrad, Album und Erfolge
+
 ## 2.2.0 – 2026-12-06
 
 - Garage: Münzen ausgeben für

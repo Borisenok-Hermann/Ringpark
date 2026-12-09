@@ -13,6 +13,7 @@ Räume den Parkplatz leer: Jedes Auto fährt nur geradeaus in Pfeilrichtung, bie
 - Unbegrenzt viele Level, jedes garantiert lösbar, steigende Schwierigkeit (Busse ab Level 3, Hütchen ab Level 5)
 - Bis zu 3 Sterne pro Level, Kombos, Münzen, Tipp-Knopf, Neustart, Ton an/aus
 - Vollbild-Szene mit Glas-Bedienelementen, Intro, Feuerwerk und Comic-Effekten
+- Garage (Lack, Spezialautos, Spuren, Hupen, Welten), Helfer, Tagesbonus, Glücksrad, Glückskisten, Sammelalbum, Erfolge
 - Fortschritt wird im Browser gespeichert
 
 ## Versionen
