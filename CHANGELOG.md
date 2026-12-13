@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0 – 2026-12-13
+
+- Hintergrundmusik komplett neu: komponierte Ohrwürmer mit Schlagzeug, Bass, Begleitung und eingängiger Melodie statt ruhiger Zufallsklänge
+  - Wiese: flotter Chiptune-Pop (124 BPM)
+  - Strand: tropischer Dembow-Groove mit Steeldrum (108 BPM)
+  - Winter: Schlittenglöckchen und Glockenspiel (120 BPM)
+  - Wüste: Western mit Twang-Gitarre, galoppierenden Trommeln und Pfeifmelodie (102 BPM)
+  - Stadt bei Nacht: Synthwave mit Sägezahn-Lead (118 BPM)
+- Aufbau mit Intro, Strophe, Refrain, Trommelwirbeln und Becken; Melodie mit Echo
+
 ## 3.1.0 – 2026-12-13
 
 - Leise Hintergrundmusik, live erzeugt und für jede Welt anders: fröhlich gezupft (Wiese), Marimba (Strand), Glöckchen mit Flächenklang (Winter), Moll-Gitarre (Wüste), entspannter Lo-Fi mit E-Piano (Stadt bei Nacht)
