@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.1.0 – 2026-12-13
+
+- Leise Hintergrundmusik, live erzeugt und für jede Welt anders: fröhlich gezupft (Wiese), Marimba (Strand), Glöckchen mit Flächenklang (Winter), Moll-Gitarre (Wüste), entspannter Lo-Fi mit E-Piano (Stadt bei Nacht)
+- Musik im Menü einzeln an- und ausschaltbar; der Ton-Knopf schaltet weiterhin alles stumm
+- Umgebungsgeräusche: Vogelzwitschern, Meeresrauschen und Möwen, Wind, Stadtgeräusche
+- Fußgänger (teils mit Hund) laufen um den Parkplatz – mit Mütze im Winter, Sonnenbrille am Strand, Taschenlampe bei Nacht
+- Vögel mit Schatten: Spatzen, Möwen, Krähen, kreisende Geier, Fledermäuse; Schmetterlinge auf der Wiese, Glühwürmchen in der Nacht
+- Ungeduldige Autos: ab und zu blinkt ein geparktes Auto mit der Lichthupe und wackelt
+- Musik pausiert, wenn das Spiel im Hintergrund ist
+
 ## 3.0.0 – 2026-12-09
 
 - Welten (in der Garage): Strand mit Meer und Wellen, Palmen und Sonnenschirmen; Winter mit Schneefall, Tannen, Schneemännern und Reifenspuren im Schnee; Wüste mit Kakteen, Felsen und rollenden Steppenläufern; Stadt bei Nacht mit Hausdächern, Laternen, blinkenden Lichtern und Scheinwerfern
