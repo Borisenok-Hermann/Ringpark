@@ -628,7 +628,14 @@ function ambient(){
   else if(world==='wueste'){noise(3.2,.028,'bandpass',450,.9,0,950);if(Math.random()<.3)tone(900,.5,'sine',.01,500,.6)}
   else{noise(2.5,.02,'lowpass',220,.7);if(Math.random()<.35)horn(AC.currentTime+.4+Math.random(),.35,.008,[311,370])}
 }
-document.addEventListener('visibilitychange',()=>{if(!AC)return;if(document.hidden)AC.suspend().catch(()=>{});else AC.resume().catch(()=>{})});
+// Beim Verlassen des Spiels den Audio-Kontext ganz schließen: angehalten reicht nicht, iOS hält sonst die Audio-Sitzung und verdrängt z. B. die Musik von Domik.
+// Beim nächsten Antippen baut au() alles neu auf.
+document.addEventListener('visibilitychange',()=>{
+  if(!document.hidden||!AC)return;
+  clearInterval(musTimer);musTimer=0;
+  const old=AC;AC=null;MASTER=null;MUS=null;BUF={};
+  old.close().catch(()=>{});
+});
 
 /* ---------- Layout & Ringstraße ---------- */
 function layout(){
