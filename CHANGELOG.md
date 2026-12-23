@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.1 – 2026-12-23
+
+- Fix: Als App auf dem iPhone-Home-Bildschirm reicht die Szene jetzt bis ganz unten; der leere grüne Streifen unter dem Home-Balken ist weg
+
 ## 3.2.0 – 2026-12-13
 
 - Hintergrundmusik komplett neu: komponierte Ohrwürmer mit Schlagzeug, Bass, Begleitung und eingängiger Melodie statt ruhiger Zufallsklänge

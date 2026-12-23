@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </head>
 <body>
 <style>
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;touch-action:none}
 .glass{background:rgba(255,255,255,.44);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(255,255,255,.2),0 8px 22px rgba(0,50,10,.25)}
 #hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
 #hud>*{pointer-events:auto}
@@ -202,7 +202,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     </div>
     <button class="link" id="restartAll">Von Level 1 beginnen</button>
     <div class="updRow"><button class="upd2" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="upd2" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button></div>
-    <div class="ver" id="ver">Version 3.2.0</div>
+    <div class="ver" id="ver">Version 3.2.1</div>
   </div>
 </div>
 <div class="ov hide" id="ovWin">
@@ -244,7 +244,7 @@ const PAL=['#ff4f5e','#ffb423','#2fb7ff','#7b61ff','#22c57a','#ff6fb7','#00bfae'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='3.2.0';
+const VERSION='3.2.1';
 const FONT='Fredoka,ui-rounded,system-ui,sans-serif';
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -639,7 +639,10 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ---------- Layout & Ringstraße ---------- */
 function layout(){
-  W=window.innerWidth;H=window.innerHeight;
+  // iOS meldet als Home-Bildschirm-App eine zu kleine Höhe (ohne Home-Balken) – volle Bildschirmhöhe nehmen
+  W=window.innerWidth;H=Math.max(window.innerHeight,document.documentElement.clientHeight);
+  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){const land=matchMedia('(orientation: landscape)').matches,sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);H=Math.max(H,sh)}
+  C.style.height=H+'px';
   DPR=Math.min(window.devicePixelRatio||1,3);
   C.width=Math.round(W*DPR);C.height=Math.round(H*DPR);
   const top=$('hud').getBoundingClientRect().bottom+6,bot=H-$('bar').getBoundingClientRect().top+6,avH=Math.max(200,H-top-bot);
