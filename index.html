@@ -30,7 +30,8 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </head>
 <body>
 <style>
-#c{position:fixed;left:0;top:0;width:100vw;height:100vh;display:block;touch-action:none}
+html,body{min-height:calc(100% + env(safe-area-inset-top))}
+#c{position:fixed;left:0;top:0;width:100vw;height:calc(100vh + env(safe-area-inset-top) + env(safe-area-inset-bottom));display:block;touch-action:none}
 .glass{background:rgba(255,255,255,.44);-webkit-backdrop-filter:blur(18px) saturate(1.8);backdrop-filter:blur(18px) saturate(1.8);border:1px solid rgba(255,255,255,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -2px 6px rgba(255,255,255,.2),0 8px 22px rgba(0,50,10,.25)}
 #hud{position:fixed;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left));pointer-events:none}
 #hud>*{pointer-events:auto}
@@ -152,6 +153,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #toast svg{width:26px;height:26px}
 .big2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:10px;border-radius:26px;background:#fff;border:2px solid #e3e7ee;font-size:18px;font-weight:700;box-shadow:0 4px 0 #e3e7ee}
 .big2:active{transform:translateY(3px);box-shadow:0 1px 0 #e3e7ee}
+.big2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .big2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
 .shop{width:min(100%,440px);padding:22px 16px 18px;text-align:left;max-height:calc(100dvh - 40px);display:flex;flex-direction:column}
 .shopHead{display:flex;align-items:center;justify-content:space-between;padding:0 6px;margin-bottom:12px}
@@ -200,9 +202,10 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
       <button class="mt" id="albumBtn"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18M12 8h5M12 12h5"/></svg>Album<span class="bd2" id="albumBd">0/6</span></button>
       <button class="mt" id="achBtn"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Erfolge<span class="bd2" id="achBd">0</span></button>
     </div>
+    <button class="big2" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="link" id="restartAll">Von Level 1 beginnen</button>
     <div class="updRow"><button class="upd2" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="upd2" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button></div>
-    <div class="ver" id="ver">Version 3.2.1</div>
+    <div class="ver" id="ver">Version 3.2.2</div>
   </div>
 </div>
 <div class="ov hide" id="ovWin">
@@ -213,6 +216,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:3px}
     <div class="bonus" id="bonus">+15 Bonus-Münzen</div>
     <button class="big" id="nextBtn">Weiter</button>
     <button class="big2" id="garBtn2"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-7h10v7M7 17h10"/></svg>Garage</button>
+    <button class="big2" id="shareBtn2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="link" id="replayBtn">Level wiederholen</button>
   </div>
 </div>
@@ -244,7 +248,7 @@ const PAL=['#ff4f5e','#ffb423','#2fb7ff','#7b61ff','#22c57a','#ff6fb7','#00bfae'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='3.2.1';
+const VERSION='3.2.2';
 const FONT='Fredoka,ui-rounded,system-ui,sans-serif';
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -333,7 +337,7 @@ const store=()=>{try{localStorage.setItem('ringpark',JSON.stringify(save))}catch
 let soundOn=true;try{soundOn=localStorage.getItem('ringpark-snd')!=='0'}catch(e){}
 
 let lv=1,cars=[],cones=[],cols=4,rows=5,hearts=3,state='menu',parts=[],texts=[],shake=0,hintId=-1,hintT=0,tut=false,grid=[],clock=0;
-let W=300,H=300,DPR=1,cell=40,ox=0,oy=0,g=0,roadW=0,Lx=0,Rx=0,Ty=0,By=0,cxg=0;
+let dbgH='',W=300,H=300,DPR=1,cell=40,ox=0,oy=0,g=0,roadW=0,Lx=0,Rx=0,Ty=0,By=0,cxg=0;
 let loop=[],LD=[],LLEN=0,EX=0,bg=null,decal=null,dx=null,clouds=[];
 let bumpsLvl=0,extraH=false,panelFrom=null,panelPrev='menu',towSel=false,shopFrom=null,shopPrev='menu',shopTab='paint',coins=save.coins||0,combo=0,lastOk=-9,flash=0,zp=0,banner=null,fwq=[],gateA=0,gateWas=false,introDone=false,lastLand=0,prevHearts=3;
 
@@ -639,10 +643,16 @@ document.addEventListener('visibilitychange',()=>{
 
 /* ---------- Layout & Ringstraße ---------- */
 function layout(){
-  // iOS meldet als Home-Bildschirm-App eine zu kleine Höhe (ohne Home-Balken) – volle Bildschirmhöhe nehmen
-  W=window.innerWidth;H=Math.max(window.innerHeight,document.documentElement.clientHeight);
-  if(navigator.standalone||matchMedia('(display-mode: standalone)').matches){const land=matchMedia('(orientation: landscape)').matches,sh=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);H=Math.max(H,sh)}
-  C.style.height=H+'px';
+  // iOS meldet als Home-Bildschirm-App oft eine zu kleine Höhe – größten bekannten Wert nehmen
+  W=window.innerWidth;
+  const pr=document.createElement('div');pr.style.cssText='position:fixed;left:0;top:0;width:1px;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);visibility:hidden';document.body.appendChild(pr);
+  const cs=getComputedStyle(pr),sT=parseFloat(cs.paddingTop)||0,sB=parseFloat(cs.paddingBottom)||0;pr.remove();
+  const land=matchMedia('(orientation: landscape)').matches,scrH=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
+  const standalone=!!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+  H=Math.max(window.innerHeight,document.documentElement.clientHeight,window.visualViewport?window.visualViewport.height:0);
+  dbgH=`${Math.round(H)}/${scrH}/${Math.round(sT)}/${Math.round(sB)}${standalone?'/A':''}`;
+  if(standalone)H=Math.max(H,scrH,window.innerHeight+sT+sB);
+  H=Math.ceil(H);C.style.height=H+'px';
   DPR=Math.min(window.devicePixelRatio||1,3);
   C.width=Math.round(W*DPR);C.height=Math.round(H*DPR);
   const top=$('hud').getBoundingClientRect().bottom+6,bot=H-$('bar').getBoundingClientRect().top+6,avH=Math.max(200,H-top-bot);
@@ -652,6 +662,7 @@ function layout(){
   Lx=ox-g;Rx=ox+cols*cell+g;Ty=oy-g;By=oy+rows*cell+g;cxg=ox+cols*cell/2;
   world=save.sel.world||'wiese';document.body.style.background=TH[world].g[1];
   buildLoop();buildBg();buildLife();
+  try{const px=bg.getContext('2d').getImageData(Math.floor(bg.width/2),bg.height-2,1,1).data;document.documentElement.style.background=document.body.style.background=`rgb(${px[0]},${px[1]},${px[2]})`}catch(e){}
   decal=document.createElement('canvas');decal.width=C.width;decal.height=C.height;dx=decal.getContext('2d');dx.scale(DPR,DPR);
   const R=mul(lv*13+5);clouds=world==='nacht'?[]:[0,1,2].map(i=>({x:R()*W,y:H*(.15+i*.33),r:Math.max(W,H)*(.28+R()*.14),v:cell*(.25+R()*.3)}));
   flakes=world==='winter'?Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:1+Math.random()*2.6,v:18+Math.random()*40,d:Math.random()*6})):[];
@@ -1697,6 +1708,17 @@ function openAch(){
 $('musBtn').onclick=()=>{musOn=!musOn;try{localStorage.setItem('ringpark-mus',musOn?'1':'0')}catch(e){}au();musUpdate();musUi()};musUi();
 $('wheelBtn').onclick=openWheel;$('albumBtn').onclick=openAlbum;$('achBtn').onclick=openAch;
 
+
+/* ---------- Weiterempfehlen ---------- */
+const SHARE_URL='https://borisenok-hermann.github.io/Ringpark/';
+async function shareApp(btn){
+  au();const lb=btn.querySelector('span'),txt=`Spiel mal Ringpark – ein Parkplatz-Rätsel mit Autos, Kombos und Garage! Ich bin schon bei Level ${save.lvl}.`;
+  try{if(navigator.share){await navigator.share({title:'Ringpark',text:txt,url:SHARE_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{await navigator.clipboard.writeText(txt+' '+SHARE_URL);lb.textContent='Link kopiert – jetzt einfügen';setTimeout(()=>lb.textContent='Weiterempfehlen',2500)}
+  catch(e){lb.style.fontSize='14px';lb.textContent='borisenok-hermann.github.io/Ringpark';setTimeout(()=>{lb.textContent='Weiterempfehlen';lb.style.fontSize=''},5000)}
+}
+$('shareBtn').onclick=()=>shareApp($('shareBtn'));$('shareBtn2').onclick=()=>shareApp($('shareBtn2'));
+
 /* ---------- Aktualisieren ---------- */
 const newer=(a,b)=>{const x=a.split('.').map(Number),y=b.split('.').map(Number);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0)}return false};
 async function checkUpdate(){
@@ -1711,7 +1733,7 @@ function reloadFresh(){
 }
 function showUpd(v){$('updTxt').textContent=`Version ${v} verfügbar`;$('upd').classList.remove('hide')}
 $('updGo').onclick=reloadFresh;
-$('ver').textContent='Version '+VERSION;
+$('ver').textContent='Version '+VERSION;setTimeout(()=>{$('ver').textContent='Version '+VERSION+' · '+dbgH},300);
 $('updBtn').onclick=async()=>{
   const b=$('updBtn'),l=$('updLbl');
   if(b.dataset.ready){reloadFresh();return}

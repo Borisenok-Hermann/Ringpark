@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.2.2 – 2026-12-24
+
+- Fix (2. Versuch): Szene reicht als Home-Bildschirm-App bis ganz unten – Höhe aus mehreren Quellen plus Sicherheitsabständen; Hintergrundfarbe passt sich dem unteren Bildrand an
+- Neu: Knopf „Weiterempfehlen“ im Menü und nach jedem Level (Teilen-Menü des iPhones, sonst wird der Link kopiert)
+- Technische Bildschirmwerte klein hinter der Versionsnummer im Menü (zur Fehlersuche)
+
 ## 3.2.1 – 2026-12-23
 
 - Fix: Als App auf dem iPhone-Home-Bildschirm reicht die Szene jetzt bis ganz unten; der leere grüne Streifen unter dem Home-Balken ist weg
