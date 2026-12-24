@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.3 – 2026-12-24
+
+- Neu: Knopf „Kaffee spendieren“ im Menü (Buy Me a Coffee)
+
 ## 3.2.2 – 2026-12-24
 
 - Fix (2. Versuch): Szene reicht als Home-Bildschirm-App bis ganz unten – Höhe aus mehreren Quellen plus Sicherheitsabständen; Hintergrundfarbe passt sich dem unteren Bildrand an
