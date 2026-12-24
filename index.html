@@ -152,6 +152,7 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
 #toast.hide{opacity:0;transform:translate(-50%,-12px);pointer-events:none}
 #toast svg{width:26px;height:26px}
 .big2{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:52px;margin-top:10px;border-radius:26px;background:#fff;border:2px solid #e3e7ee;font-size:18px;font-weight:700;box-shadow:0 4px 0 #e3e7ee}
+#ovAbout{z-index:9}.aboutTxt{text-align:left;margin:12px 0 4px}.aboutTxt p{margin:0 0 10px;font-size:15px;line-height:1.5;color:inherit}a.big2{color:#fff;background:linear-gradient(#ff8a4c,#ff6a2b);border-color:#e0531a;box-shadow:0 4px 0 #d94f17;text-decoration:none}
 .big2:active{transform:translateY(3px);box-shadow:0 1px 0 #e3e7ee}
 .big2 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .big2 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
@@ -203,10 +204,10 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
       <button class="mt" id="achBtn"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4"/></svg>Erfolge<span class="bd2" id="achBd">0</span></button>
     </div>
     <button class="big2" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
-    <a class="big2" id="coffeeBtn" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener" style="color:inherit;text-decoration:none"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></a>
+    <button class="big2" id="aboutBtn"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></button>
     <button class="link" id="restartAll">Von Level 1 beginnen</button>
     <div class="updRow"><button class="upd2" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="upd2" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button></div>
-    <div class="ver" id="ver">Version 3.2.3</div>
+    <div class="ver" id="ver">Version 3.2.4</div>
   </div>
 </div>
 <div class="ov hide" id="ovWin">
@@ -219,6 +220,14 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     <button class="big2" id="garBtn2"><svg viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12"/><path d="M7 21v-7h10v7M7 17h10"/></svg>Garage</button>
     <button class="big2" id="shareBtn2"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="link" id="replayBtn">Level wiederholen</button>
+  </div>
+</div>
+<div class="ov hide" id="ovAbout">
+  <div class="card">
+    <h2>Hi, ich bin Dennis</h2>
+    <div class="aboutTxt"><p>Inhaber von Hermann'S Repair in Bremen. Tagsüber repariere ich Handys, Tablets und Co., damit eure Geräte länger leben statt im Müll zu landen.</p><p>Abends baue ich eigene Apps und kleine Spiele – alles allein, aus Spaß und Leidenschaft fürs Tüfteln.</p><p>Mit einem Kaffee unterstützt du genau das: neue Werkzeuge und Ersatzteile für die Werkstatt und mehr Zeit für meine Projekte. Danke, dass du dabei bist!</p></div>
+    <a class="big2" id="coffeeBtn" href="https://buymeacoffee.com/borisenok" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></a>
+    <button class="link" id="aboutX">Schließen</button>
   </div>
 </div>
 <div class="ov hide" id="ovShop">
@@ -249,7 +258,7 @@ const PAL=['#ff4f5e','#ffb423','#2fb7ff','#7b61ff','#22c57a','#ff6fb7','#00bfae'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='3.2.3';
+const VERSION='3.2.4';
 const FONT='Fredoka,ui-rounded,system-ui,sans-serif';
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -1709,6 +1718,10 @@ function openAch(){
 $('musBtn').onclick=()=>{musOn=!musOn;try{localStorage.setItem('ringpark-mus',musOn?'1':'0')}catch(e){}au();musUpdate();musUi()};musUi();
 $('wheelBtn').onclick=openWheel;$('albumBtn').onclick=openAlbum;$('achBtn').onclick=openAch;
 
+
+/* ---------- Über mich ---------- */
+$('aboutBtn').onclick=()=>$('ovAbout').classList.remove('hide');$('aboutX').onclick=()=>$('ovAbout').classList.add('hide');
+$('ovAbout').onclick=e=>{if(e.target.id==='ovAbout')$('ovAbout').classList.add('hide')};
 
 /* ---------- Weiterempfehlen ---------- */
 const SHARE_URL='https://borisenok-hermann.github.io/Ringpark/';

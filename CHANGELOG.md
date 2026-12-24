@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.4 – 2026-12-24
+
+- „Kaffee spendieren“ zeigt jetzt zuerst, wer hinter Ringpark steckt
+
 ## 3.2.3 – 2026-12-24
 
 - Neu: Knopf „Kaffee spendieren“ im Menü (Buy Me a Coffee)
