@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.2.5 – 2026-12-25
+
+- Neu: „Spielstand zurücksetzen“ im Menü – wahlweise nur die Level oder alles (Münzen, Garage, Album, Erfolge), mit Sicherheitsabfrage
+
 ## 3.2.4 – 2026-12-24
 
 - „Kaffee spendieren“ zeigt jetzt zuerst, wer hinter Ringpark steckt

@@ -205,9 +205,9 @@ html,body{min-height:calc(100% + env(safe-area-inset-top))}
     </div>
     <button class="big2" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span>Weiterempfehlen</span></button>
     <button class="big2" id="aboutBtn"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17M8 3v2M12 3v2"/></svg><span>Kaffee spendieren</span></button>
-    <button class="link" id="restartAll">Von Level 1 beginnen</button>
+    <button class="link" id="restartAll">Spielstand zurücksetzen</button>
     <div class="updRow"><button class="upd2" id="musBtn"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>Musik an</span></button><button class="upd2" id="updBtn"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v5h-5"/></svg><span id="updLbl">Nach Updates suchen</span></button></div>
-    <div class="ver" id="ver">Version 3.2.4</div>
+    <div class="ver" id="ver">Version 3.2.5</div>
   </div>
 </div>
 <div class="ov hide" id="ovWin">
@@ -258,7 +258,7 @@ const PAL=['#ff4f5e','#ffb423','#2fb7ff','#7b61ff','#22c57a','#ff6fb7','#00bfae'
 const DV={R:{x:1,y:0},L:{x:-1,y:0},U:{x:0,y:-1},D:{x:0,y:1}};
 const DA={R:0,D:PI/2,L:PI,U:-PI/2};
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.2l-5.9 3.2 1.3-6.5-4.9-4.6 6.6-.8z"/></svg>';
-const VERSION='3.2.4';
+const VERSION='3.2.5';
 const FONT='Fredoka,ui-rounded,system-ui,sans-serif';
 const ease={back:t=>{const c=1.70158;return 1+(c+1)*(t-1)**3+c*(t-1)**2},out:t=>1-(1-t)**3,cl:t=>Math.max(0,Math.min(1,t))};
 
@@ -1411,7 +1411,22 @@ function tick(t){const dt=Math.min(.05,(t-last)/1000);last=t;update(dt);draw();r
 /* ---------- Knöpfe ---------- */
 function hideAll(){['ovStart','ovWin','ovFail'].forEach(i=>$(i).classList.add('hide'))}
 $('playBtn').onclick=()=>{au();hideAll();if(lv!==save.lvl)startLevel(save.lvl);else{state='play';if(!introDone)beginIntro()}$('tip').classList.toggle('hide',!tut)};
-$('restartAll').onclick=()=>{au();save.lvl=1;save.stars={};store();hideAll();startLevel(1)};
+$('restartAll').onclick=()=>{
+  openPanel(ptitle('Zurücksetzen')+`<p class="note">Was soll neu anfangen? Das lässt sich nicht rückgängig machen.</p>
+    <div class="hrow"><div class="tx"><b>Nur die Level</b><span>Zurück zu Level 1, Sterne weg. Münzen, Garage, Album und Erfolge bleiben.</span></div><button class="buy ok" id="rsLvl">Level</button></div>
+    <div class="hrow"><div class="tx"><b>Alles</b><span>Level, Sterne, Münzen, Garage, Welten, Album, Erfolge und Statistik – wie beim ersten Start.</span></div><button class="buy" id="rsAll" style="background:#ff4f5e;color:#fff;box-shadow:0 3px 0 #c8203a">Alles</button></div>
+    <button class="big2" id="rsNo"><span>Abbrechen</span></button>`,el=>{
+    el.querySelector('#rsNo').onclick=closePanel;
+    el.querySelector('#rsLvl').onclick=()=>{save.lvl=1;save.stars={};store();closePanel();hideAll();startLevel(1);toast('Level zurückgesetzt – auf geht’s!')};
+    const all=el.querySelector('#rsAll');let armed=false;
+    all.onclick=()=>{
+      if(!armed){armed=true;all.textContent='Sicher?';tone(330,.12,'triangle',.06);setTimeout(()=>{if(armed){armed=false;all.textContent='Alles'}},3000);return}
+      try{localStorage.removeItem('ringpark')}catch(e){}
+      save={lvl:1,stars:{},coins:0,owned:{paint:['std'],car:[],trail:['smoke'],world:['wiese'],horn:['std'],rare:[]},sel:{paint:'std',trail:'smoke',world:'wiese',horn:'std'},carsOn:{},items:{tow:0,heart:0,undo:0,skip:0},stats:{},ach:[],daily:{last:'',streak:0},wheelDay:''};
+      coins=0;store();closePanel();hideAll();startLevel(1);updMenu();toast('Alles zurückgesetzt – viel Spaß beim Neustart!');
+    };
+  });
+};
 $('nextBtn').onclick=()=>{au();hideAll();startLevel(lv+1)};
 $('replayBtn').onclick=()=>{au();hideAll();startLevel(lv)};
 $('retryBtn').onclick=()=>{au();hideAll();startLevel(lv)};
@@ -1762,7 +1777,7 @@ $('updBtn').onclick=async()=>{
 setTimeout(()=>{checkUpdate().then(v=>{if(newer(v,VERSION))showUpd(v)}).catch(()=>{})},2500);
 
 $('playBtn').textContent=save.lvl>1?`Weiter mit Level ${save.lvl}`:'Spielen';
-$('restartAll').style.display=save.lvl>1?'':'none';
+
 $('rules').style.display=save.lvl>3?'none':'';
 startLevel(save.lvl,'menu');
 updMenu();checkAch();
