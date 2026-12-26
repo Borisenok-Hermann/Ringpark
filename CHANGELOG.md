@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.3.0 – 2026-12-26
+
+- Neu: Stadtausbau – 8 Gebäude rund um den Parkplatz (Kiosk, Imbiss, Tankstelle, Café, Waschanlage, Werkstatt, sich drehendes Riesenrad, Hochhaus mit Hubschrauberlandeplatz); sichtbar in jeder Welt, nachts beleuchtet
+- Jedes Gebäude bringt tägliche Einnahmen (zusammen bis 230 Münzen am Tag), einmal täglich abholen
+- Neu: Upgrades in Stufen – Münzmagnet (bis +3 Münzen pro Auto), Sieg-Bonus (bis 16 Münzen pro Herz), Turbo (bis +30 % Tempo), Extra-Leben (Start mit 4 Herzen)
+- Menü mit neuen Kacheln „Stadt“ und „Upgrades“; drei neue Erfolge
+
 ## 3.2.5 – 2026-12-25
 
 - Neu: „Spielstand zurücksetzen“ im Menü – wahlweise nur die Level oder alles (Münzen, Garage, Album, Erfolge), mit Sicherheitsabfrage
